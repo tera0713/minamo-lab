@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>【検証用】シニア向けプラン 09/a｜ミナモモバイル（ダミー）</title>
+<script src="../../../../max-lab-tags.js"></script>
+<link rel="stylesheet" href="../../../../max-lab.css">
+</head>
+<body>
+<div class="lab-banner">検証用のダミーページです。実在のサービス・料金ではありません（手順書の「シニア割 09/a」の代わり）。</div>
+<header class="site-header">
+  <span class="logo">ミナモモバイル</span>
+  <nav>
+    <a href="../../google/1/">Google LP 1群（ダミー）</a>
+    <a href="../../../../prime/campaign/max_202506/">対象外ページ</a>
+    <a href="../../../../max-lab.html">ラボの入口</a>
+  </nav>
+</header>
+<main>
+  <section class="hero">
+    <p class="eyebrow">60歳以上の方へ（ダミー）</p>
+    <h1>60歳からのギガ使い放題プラン</h1>
+    <p>動画も通話も、残りのギガを気にせず使えます。表示している料金と条件はすべて架空です。</p>
+    <div class="price"><span class="num">2,980</span><span class="unit">円／月（ダミー）</span></div>
+    <div class="cta-row">
+      <a class="cta" id="cta-reserve" href="#reserve">来店予約する</a>
+      <a class="cta secondary" id="cta-apply" href="#apply">Webで申し込む</a>
+    </div>
+  </section>
+
+  <section>
+    <h2>よくある質問</h2>
+    <details><summary>今のプランから乗り換えられますか？</summary><p>はい。店頭またはWebで手続きできます（ダミー）。</p></details>
+    <details><summary>家族も一緒に変えられますか？</summary><p>ご家族の回線もまとめて変更できます（ダミー）。</p></details>
+    <details><summary>料金表はありますか？</summary><p><a href="../../../assets/price-table.pdf">料金表（PDF・ダミー）をダウンロード</a></p></details>
+  </section>
+
+  <section>
+    <h2>特典（押しても反応しない部分）</h2>
+    <button type="button" class="fake-button" id="dead-click-target">特典の詳細を見る</button>
+    <p class="note">ボタンに見えますが、押しても何も起きません。何度も押すと、イライラ操作（Rage Click・Dead Click）の確認になります。</p>
+  </section>
+
+  <section id="reserve">
+    <h2>来店予約（ダミー）</h2>
+    <form id="reserve-form">
+      <label>お名前（伏せ方の確認用）<input type="text" name="name" autocomplete="off" placeholder="例：ミナモ 太郎"></label>
+      <label>希望の店舗
+        <select name="shop">
+          <option>ミナモ駅前店</option>
+          <option>ミナモ中央店</option>
+          <option>ミナモ北口店</option>
+        </select>
+      </label>
+      <label>希望日<input type="date" name="date"></label>
+      <button type="submit">予約内容を送る（ダミー）</button>
+      <p class="note" id="reserve-result" hidden>送信しました（ダミー。実際にはどこにも送っていません）。</p>
+    </form>
+  </section>
+
+  <section id="apply">
+    <h2>Webで申し込む（ダミー）</h2>
+    <p>検証用のページなので、申込みはできません。</p>
+  </section>
+</main>
+<script>
+  document.getElementById('reserve-form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    document.getElementById('reserve-result').hidden = false;
+  });
+</script>
+</body>
+</html>

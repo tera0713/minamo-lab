@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>MAX GTM ラボ｜入口</title>
+<link rel="stylesheet" href="max-lab.css">
+</head>
+<body>
+<div class="lab-banner">検証ラボの入口です。このページ自体には GTM も GA4 も入っていません。</div>
+<main>
+  <section>
+    <h1>GTM×Session Replay ハンズオンの入口</h1>
+    <p>手順書の GTM 設定を自分の環境で再現するためのテストページです。ページの内容と料金はすべて架空です。</p>
+    <ul>
+      <li><a href="max/newplan/google/1/">Google LP 1群（ダミー）</a>：料金比較タブ、シミュレーター、来店予約への移動</li>
+      <li><a href="max/newplan/09/a/">シニア割 09/a（ダミー）</a>：来店予約フォーム、よくある質問、PDF のダウンロード</li>
+      <li><a href="prime/campaign/max_202506/">対象外ページ（Amazonプライム特典の代わり）</a>：タグが動かないことを確かめる</li>
+    </ul>
+  </section>
+  <section class="switches">
+    <h2>実験のスイッチ（ページの URL の末尾に付ける）</h2>
+    <table>
+      <tr><th>付けるもの</th><th>起きること</th><th>確かめる経路</th></tr>
+      <tr><td><code>?ga=off</code></td><td>GA4 を読み込まない。_ga ができない</td><td>timeout（10秒待ってから SDK 標準の ID）</td></tr>
+      <tr><td><code>?ga=delay3000</code></td><td>GA4 を 3 秒遅らせる</td><td>waited（diag_cid_wait_ms が約 3000）</td></tr>
+      <tr><td><code>?ga=delay12000</code></td><td>GA4 を 12 秒遅らせる（10 秒の上限を超える）</td><td>timeout</td></tr>
+      <tr><td><code>?lab=dup</code></td><td>値の違う _ga をもう1つ作る（一度ふつうに開いた後で）</td><td>曖昧 → 10 秒待って timeout</td></tr>
+      <tr><td><code>?lab=clear</code></td><td>?lab=dup で作った _ga を消す</td><td>元に戻す</td></tr>
+    </table>
+    <p class="note"><code>?ga=…</code> は、新しいシークレットウィンドウで最初に開くページに付けてください。すでに _ga があると、GA4 を止めても existing（既存）の経路になります。<code>?lab=clear</code> は <code>?lab=dup</code> を付けたのと同じページで使います。</p>
+  </section>
+</main>
+</body>
+</html>
