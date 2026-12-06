@@ -18,6 +18,7 @@
       <li><a href="max/newplan/09/a/">シニア割 09/a（ダミー）</a>：来店予約フォーム、よくある質問、PDF のダウンロード</li>
       <li><a href="prime/campaign/max_202506/">対象外ページ（Amazonプライム特典の代わり）</a>：タグが動かないことを確かめる</li>
     </ul>
+    <p class="note">3つのページの最下部に「ご注意事項」の開閉欄があります。その中に、外部送信の一覧を出すタグ（ダミー）が入っています。</p>
   </section>
   <section class="switches">
     <h2>実験のスイッチ（ページの URL の末尾に付ける）</h2>
@@ -28,6 +29,7 @@
       <tr><td><code>?ga=delay12000</code></td><td>GA4 を 12 秒遅らせる（10 秒の上限を超える）</td><td>timeout</td></tr>
       <tr><td><code>?lab=dup</code></td><td>値の違う _ga をもう1つ作る（一度ふつうに開いた後で）</td><td>曖昧 → 10 秒待って timeout</td></tr>
       <tr><td><code>?lab=clear</code></td><td>?lab=dup で作った _ga を消す</td><td>元に戻す</td></tr>
+      <tr><td><code>?soshin=off</code></td><td>外部送信の一覧タグ（ダミー）を動かさない</td><td>「ご注意事項」を開くと、枠が空のまま（タグを入れる前の状態）</td></tr>
     </table>
     <p class="note"><code>?ga=…</code> は、新しいシークレットウィンドウで最初に開くページに付けてください。すでに _ga があると、GA4 を止めても existing（既存）の経路になります。<code>?lab=clear</code> は <code>?lab=dup</code> を付けたのと同じページで使います。</p>
   </section>

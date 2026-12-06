@@ -87,6 +87,35 @@ th, td { border: 1px solid var(--line); padding: 6px 8px; text-align: left; }
 .result { font-size: 18px; font-weight: 700; }
 .switches code { background: #eeece7; padding: 1px 4px; border-radius: 4px; }
 
+/* 「ご注意事項」の開閉欄（アコーディオン）。中に外部送信の一覧タグ（ダミー）を入れる */
+.notes-accordion { border-top: none; padding: 0; }
+.notes-accordion:last-child { border-bottom: none; }
+.notes-accordion > summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  list-style: none;
+  font-size: 17px;
+  font-weight: 700;
+}
+.notes-accordion > summary::-webkit-details-marker { display: none; }
+.notes-accordion > summary::after { content: "＋"; color: var(--accent); font-size: 20px; line-height: 1; }
+.notes-accordion[open] > summary::after { content: "−"; }
+.notes-body { padding-top: 12px; font-size: 14px; }
+.notes-body ul { margin: 0 0 8px; padding-left: 1.2em; }
+.notes-body h3 { font-size: 15px; margin: 16px 0 4px; }
+/* タグが一覧を書き込む枠。空のうちは点線、書き込まれると実線 */
+#minamo-soshin-list {
+  border: 2px dashed var(--line);
+  border-radius: 8px;
+  padding: 12px;
+  margin-top: 8px;
+  color: var(--muted);
+  overflow-x: auto;
+}
+#minamo-soshin-list.is-filled { border-style: solid; color: var(--ink); }
+.soshin-caption { color: var(--muted); font-size: 12px; margin: 8px 0 0; }
+
 /* 検証パネル（max-lab-tags.js が右下に出す） */
 #max-lab-panel {
   position: fixed;

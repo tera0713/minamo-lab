@@ -24,6 +24,23 @@
     <p>このページでは、Tag Assistant で「Get GA Client ID」「Flush」「Add Properties」「Init」のどれも動かないこと、右下の検証パネルで diag_cid_path が出ないことを確かめます。</p>
     <button type="button" id="prime-button">特典を受け取る（ダミー）</button>
   </section>
+
+  <section>
+    <details class="notes-accordion" id="notes-accordion">
+      <summary>ご注意事項</summary>
+      <div class="notes-body">
+        <ul>
+          <li>このページの特典は架空です。</li>
+        </ul>
+        <h3>利用者情報の外部送信について（ダミー）</h3>
+        <p class="note">このページから外部の事業者へ送っている情報の一覧です。/max/ 配下ではないので、一覧に Amplitude は出ないのが正解です。</p>
+        <!-- ▼ ここが「アコーディオンにタグを入れる」場所：外部送信の一覧を出すタグ（ダミー） -->
+        <div id="minamo-soshin-list">（タグが動くと、ここに外部送信の一覧が出ます）</div>
+        <script src="../../../max-lab-soshin-tag.js" async></script>
+        <!-- ▲ ここまで。枠（div）とタグ（script）の2行だけ -->
+      </div>
+    </details>
+  </section>
 </main>
 </body>
 </html>

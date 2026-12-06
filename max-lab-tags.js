@@ -1,8 +1,7 @@
 /*
  * max-lab-tags.js（検証ラボ用）
  *
- * 本番の LP では、GA のタグは別のコンテナ（MST・LAMP など）から入り、
- * Amplitude の部品は GTM-MM5ZX4VF に入っています。
+ * 本番の LP では、GA のタグと Amplitude の部品は、別々の GTM コンテナから入ります。
  * ラボではこのファイルがその2つの代わりに、GA4（gtag.js）と自分の GTM コンテナを読み込みます。
  * 各テストページの <head> の先頭で読み込みます。
  *
@@ -55,7 +54,7 @@ var MAX_LAB_GTM_ID = 'GTM-MPH855JK';  // 自分の GTM のコンテナID（GTM- 
   }
 
   // ---------------------------------------------------------------
-  // GTM（本番の GTM-MM5ZX4VF の代わり）
+  // GTM（本番で Amplitude の部品を入れるコンテナの代わり）
   // ---------------------------------------------------------------
   window.dataLayer = window.dataLayer || [];
   if (!/X{4}/.test(MAX_LAB_GTM_ID)) {

@@ -72,6 +72,24 @@
     <button type="button" class="fake-button" id="dead-click-target">キャンペーンの条件を見る</button>
     <p class="note">ボタンに見えますが、押しても何も起きません（Rage Click・Dead Click の確認用）。</p>
   </section>
+
+  <section>
+    <details class="notes-accordion" id="notes-accordion">
+      <summary>ご注意事項</summary>
+      <div class="notes-body">
+        <ul>
+          <li>表示している料金と条件はすべて架空です。</li>
+          <li>このページから申込みや予約はできません。</li>
+        </ul>
+        <h3>利用者情報の外部送信について（ダミー）</h3>
+        <p class="note">このページから外部の事業者へ送っている情報の一覧です。</p>
+        <!-- ▼ ここが「アコーディオンにタグを入れる」場所：外部送信の一覧を出すタグ（ダミー） -->
+        <div id="minamo-soshin-list">（タグが動くと、ここに外部送信の一覧が出ます）</div>
+        <script src="../../../../max-lab-soshin-tag.js" async></script>
+        <!-- ▲ ここまで。枠（div）とタグ（script）の2行だけ -->
+      </div>
+    </details>
+  </section>
 </main>
 <script>
   (function () {
