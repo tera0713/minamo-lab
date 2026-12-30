@@ -7,6 +7,8 @@
   var checking = query.get('check') === '1'; // 受け入れ条件の確認中は、Amplitude へ送らない
   var flags = {};
   var exposed = {};
+  var currentVariant = null;
+  var detailSent = false;
 
   window.loopSent = [];
 
@@ -64,11 +66,18 @@
     if (link) track('来店予約へ進んだ', { from: link.getAttribute('data-reserve') });
   });
 
-  // 「特典の詳細を見る」：今は押した回数を記録するだけで、画面は何も変わらない
+  // 「特典の詳細を見る」：押下回数を記録し、treatment では詳細を開く
   var pressCount = 0;
   document.getElementById('benefit-button').addEventListener('click', function () {
     pressCount += 1;
     track('特典ボタンを押した', { press_no: pressCount });
+    if (currentVariant === 'treatment') {
+      document.getElementById('benefit-detail-panel').hidden = false;
+      if (!detailSent) {
+        detailSent = true;
+        track('特典の詳細を開いた', { flag_key: 'benefit-detail', variant: currentVariant });
+      }
+    }
   });
 
   // スイッチの設定を読み込んでから、LP を見たことを記録する
@@ -76,7 +85,7 @@
     .then(function (res) { return res.json(); })
     .then(function (json) {
       flags = json;
-      getVariant('benefit-detail');
+      currentVariant = getVariant('benefit-detail');
       track('LPを見た');
     });
 })();

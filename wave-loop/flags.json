@@ -1,6 +1,6 @@
 {
   "benefit-detail": {
-    "enabled": false,
+    "enabled": true,
     "treatment_percent": 50
   }
 }
