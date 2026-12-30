@@ -1,0 +1,52 @@
+# .github/workflows/wave-loop.yml … PR の動きを合図に、確認と知らせを自動で行う
+name: wave-loop
+
+on:
+  pull_request:
+    types: [opened, reopened, synchronize, closed]
+
+permissions:
+  contents: read # この作業に渡す鍵は、コードを読むことだけ許す
+
+jobs:
+  scope:
+    name: 触ってよいファイルの確認
+    if: github.event.action != 'closed'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 2 # 1つ前の main と見比べるため
+      - name: 変えたのが3つのファイルだけか判定する
+        run: bash wave-loop/ci/scope.sh
+
+  check:
+    name: 受け入れ条件の確認
+    if: github.event.action != 'closed'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - name: 確認ページを本物のブラウザで開く
+        run: |
+          python3 -m http.server 8080 >/dev/null 2>&1 &
+          sleep 2
+          timeout 120 google-chrome --headless=new --no-sandbox --disable-gpu --virtual-time-budget=20000 \
+            --dump-dom "http://localhost:8080/wave-loop/check.html" > "$RUNNER_TEMP/dom.html"
+      - name: 5つの条件を判定する
+        run: node wave-loop/ci/check.mjs "$RUNNER_TEMP/dom.html"
+
+  notify:
+    name: 取り込みを Amplitude に知らせる
+    if: github.event.action == 'closed' && github.event.pull_request.merged == true
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.event.pull_request.merge_commit_sha }}
+      - name: GitHub から届いた中身を見て、Amplitude へ送る
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node wave-loop/ci/notify.mjs

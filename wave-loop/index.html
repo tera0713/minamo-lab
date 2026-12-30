@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>【検証用】Wave の受け渡しモニター</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="lab-banner">検証用のページです。会社・料金・人数はすべてダミーです。</div>
+<nav class="top-nav"><a href="index.html" aria-current="page">受け渡しモニター</a><a href="lp.html">ダミーの LP</a><a href="send.html">来訪者を送る</a><a href="check.html">受け入れ条件の確認</a></nav>
+<main>
+  <section>
+    <h1>Wave の受け渡しモニター</h1>
+    <p>改善案が、コード・GitHub・公開中の LP・Amplitude を通って戻るまでに、何が渡ったかを実物で見る画面です。</p>
+    <div class="actions">
+      <button type="button" id="reload">最新の状態を読む</button>
+      <span id="status" class="muted" role="status">読み込んでいます…</span>
+    </div>
+    <div id="alerts"></div>
+  </section>
+
+  <section>
+    <h2>改善案の状態：<span id="wave-status">—</span></h2>
+    <p class="muted" id="wave-status-why"></p>
+    <h3>つながりの鍵（左上から順に埋まります）</h3>
+    <ol class="chain" id="chain"></ol>
+  </section>
+
+  <section>
+    <h2>情報の追跡表</h2>
+    <p>改善案に書いた情報が、それぞれの場所まで届いたかを、実物の文字を探して確かめています。</p>
+    <p class="muted">● 届いた　×　落ちた（載るはずの場所にない）　…　まだその段階に来ていない　–　その場所には載らない情報</p>
+    <div class="scroll"><table class="trace" id="trace"></table></div>
+  </section>
+
+  <section>
+    <h2>①〜⑧ 渡ったものの実物</h2>
+    <div id="hops"></div>
+  </section>
+
+  <section id="judge">
+    <h2>⑨ 判定</h2>
+    <p>Amplitude のグラフで読んだ人数を入れると、差があると言えるかを計算します。</p>
+    <form id="judge-form">
+      <div class="fields">
+        <label>control：LP を見た人<input name="n0" type="number" min="1" inputmode="numeric" required></label>
+        <label>control：予約へ進んだ人<input name="x0" type="number" min="0" inputmode="numeric" required></label>
+        <label>treatment：LP を見た人<input name="n1" type="number" min="1" inputmode="numeric" required></label>
+        <label>treatment：予約へ進んだ人<input name="x1" type="number" min="0" inputmode="numeric" required></label>
+      </div>
+      <div class="actions"><button type="submit">判定する</button></div>
+    </form>
+    <div id="verdict" role="status"></div>
+  </section>
+</main>
+<script>document.write('<script src="config.js?t=' + Date.now() + '"><\/script>'); /* 書き換えた直後でも、古い内容を読まないため */</script>
+<script src="monitor.js"></script>
+</body>
+</html>
