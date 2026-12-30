@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>【検証用】受け入れ条件の確認</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="lab-banner">検証用のページです。ここでの操作は Amplitude へ送りません。</div>
+<nav class="top-nav"><a href="index.html">受け渡しモニター</a><a href="lp.html">ダミーの LP</a><a href="send.html">来訪者を送る</a><a href="check.html" aria-current="page">受け入れ条件の確認</a></nav>
+<main>
+  <section>
+    <h1>受け入れ条件の確認</h1>
+    <p>下の2つの LP でボタンを自動で押し、改善案の受け入れ条件5つを満たすか確かめます。GitHub の自動テストも、このページを開いて結果を読みます。</p>
+    <div id="summary" class="note" role="status">確かめています…</div>
+    <div class="scroll"><table><thead><tr><th>番号</th><th>条件</th><th>結果</th><th>見つかったこと</th></tr></thead><tbody id="rows"></tbody></table></div>
+    <div class="actions"><button type="button" class="plain" id="copy">結果をコピー（PR に貼る用）</button><span id="copied" class="muted" role="status"></span></div>
+  </section>
+  <section>
+    <h2>確かめている画面</h2>
+    <div class="frames">
+      <figure><figcaption class="muted">control（今と同じ画面を見る人）</figcaption><iframe id="frame-control" title="control の LP"></iframe></figure>
+      <figure><figcaption class="muted">treatment（直した画面を見る人）</figcaption><iframe id="frame-treatment" title="treatment の LP"></iframe></figure>
+    </div>
+  </section>
+</main>
+<script type="application/json" id="result"></script>
+<script src="check.js"></script>
+</body>
+</html>
